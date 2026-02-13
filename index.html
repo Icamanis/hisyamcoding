@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xsyam | Tech Dreamer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --whimsy-purple: #a78bfa;
+            --whimsy-pink: #f472b6;
+            --whimsy-yellow: #fbbf24;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #fdf6ff;
+            overflow-x: hidden;
+        }
+        h1, h2, h3 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .wonderland-gradient {
+            background: linear-gradient(135deg, var(--whimsy-purple) 0%, var(--whimsy-pink) 50%, var(--whimsy-yellow) 100%);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .card-neo {
+            background: white;
+            border: 2px solid #f3f4f6;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .card-neo:hover {
+            transform: translateY(-10px) rotate(1deg);
+            border-color: var(--whimsy-pink);
+            box-shadow: 12px 12px 0px rgba(244, 114, 182, 0.1);
+        }
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, rgba(167, 139, 250, 0.2) 0%, rgba(244, 114, 182, 0.2) 100%);
+            filter: blur(80px);
+            border-radius: 50%;
+            z-index: -1;
+            animation: move 20s infinite alternate;
+        }
+        @keyframes move {
+            from { transform: translate(-10%, -10%); }
+            to { transform: translate(20%, 20%); }
+        }
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--whimsy-pink);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+        }
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 px-4 py-6">
+        <div class="max-w-5xl mx-auto flex justify-between items-center glass-nav py-4 px-8 rounded-2xl shadow-sm border border-white/50">
+            <div class="text-2xl font-black tracking-tighter">
+                <span class="text-slate-900">XS</span><span class="text-pink-500">YAM.</span>
+            </div>
+            <div class="hidden md:flex items-center space-x-10 font-semibold text-sm uppercase tracking-widest">
+                <a href="#hero" class="hover:text-pink-500 transition-colors">Intro</a>
+                <a href="#skills" class="hover:text-pink-500 transition-colors">Expertise</a>
+                <a href="#blog" class="hover:text-pink-500 transition-colors">Journal</a>
+                <a href="#project" class="hover:text-pink-500 transition-colors">Works</a>
+            </div>
+            <a href="https://instagram.com/hisyamanisss" target="_blank" class="bg-slate-900 text-white px-5 py-2.5 rounded-xl font-bold text-sm hover:bg-pink-500 transition-all active:scale-95 shadow-lg shadow-slate-200">
+                Let's Connect
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden px-6">
+        <div class="blob top-0 left-0"></div>
+        <div class="blob bottom-0 right-0" style="animation-delay: -5s; background: rgba(251, 191, 36, 0.1);"></div>
+        
+        <div class="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="order-2 lg:order-1">
+                <div class="inline-flex items-center space-x-2 bg-white/80 border border-pink-100 px-3 py-1 rounded-full mb-6">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-pink-500"></span>
+                    </span>
+                    <span class="text-xs font-bold text-pink-600 uppercase tracking-tighter">Available for new adventures</span>
+                </div>
+                <h1 class="text-6xl md:text-8xl font-black text-slate-900 mb-6 leading-[0.9]">
+                    Tech <br/> <span class="text-gradient underline decoration-yellow-300 decoration-4 underline-offset-8">Alchemist.</span>
+                </h1>
+                <p class="text-lg md:text-xl text-slate-500 mb-8 leading-relaxed max-w-lg">
+                    Halo! Gue <span class="font-bold text-slate-800">Xsyam</span>, alumni <span class="italic">SMK Cyber Media Jakarta</span> yang lagi hobi nyampurin antara seni visual dan logika teknologi. Dari kabel jaringan Cisco yang ruwet sampe barisan code HTML yang rapi, gue handle semua dengan sentuhan "Wonderland". Gue percaya tech itu harusnya fun, bukan cuma soal angka 0 dan 1!
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#project" class="bg-pink-500 text-white px-8 py-4 rounded-2xl font-extrabold text-center hover:bg-pink-600 transition-all hover:shadow-2xl hover:shadow-pink-200">
+                        Lihat Portfolio Gue
+                    </a>
+                    <div class="flex items-center px-4 py-2 border-2 border-slate-200 rounded-2xl">
+                        <span class="text-slate-400 mr-2 text-sm">IG:</span>
+                        <a href="https://instagram.com/hisyamanisss" target="_blank" class="font-bold hover:text-pink-500 transition">@hisyamanisss</a>
+                    </div>
+                </div>
+            </div>
+            <div class="order-1 lg:order-2 relative flex justify-center">
+                <div class="relative w-72 h-72 md:w-[450px] md:h-[450px]">
+                    <!-- Decorative shapes -->
+                    <div class="absolute -top-4 -right-4 w-24 h-24 wonderland-gradient rounded-3xl rotate-12 animate-pulse z-0"></div>
+                    <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-yellow-300 rounded-full mix-blend-multiply opacity-70 animate-bounce z-0"></div>
+                    
+                    <!-- Main Programmer Image Holder -->
+                    <div class="relative z-10 w-full h-full bg-slate-900 rounded-[3rem] overflow-hidden border-8 border-white shadow-2xl rotate-3 floating">
+                        <!-- Background Pattern -->
+                        <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 20px 20px;"></div>
+                        
+                        <!-- Illustration of a Programmer (SVG) -->
+                        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="w-full h-full p-10">
+                            <circle cx="100" cy="100" r="90" fill="url(#grad1)" opacity="0.1"/>
+                            <defs>
+                                <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#a78bfa;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#f472b6;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            <!-- Programmer Silhouette/Icon -->
+                            <path d="M100 40c-22.1 0-40 17.9-40 40 0 14.3 7.5 26.8 18.8 33.9-20.7 7.4-36.8 24.6-42.5 46.1h127.4c-5.7-21.5-21.8-38.7-42.5-46.1 11.3-7.1 18.8-19.6 18.8-33.9 0-22.1-17.9-40-40-40z" fill="#ffffff" />
+                            <!-- Laptop Icon in front -->
+                            <rect x="70" y="140" width="60" height="40" rx="4" fill="#f472b6" />
+                            <rect x="75" y="145" width="50" height="30" rx="2" fill="#1e293b" />
+                            <text x="85" y="165" font-family="monospace" font-size="10" fill="#a78bfa">< / ></text>
+                        </svg>
+
+                        <!-- Optional Overlay Text -->
+                        <div class="absolute bottom-10 left-0 w-full text-center">
+                            <span class="bg-white/10 backdrop-blur-md px-4 py-1 rounded-full text-xs font-mono text-white tracking-widest uppercase">xsyam_dev_v2.0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-32 px-6 bg-white relative">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-20">
+                <h2 class="text-4xl md:text-5xl font-black mb-4 tracking-tighter">Apa Yang Gue Bisa? 🧠</h2>
+                <p class="text-slate-400 font-medium">Ini adalah arsenal gue buat naklukin dunia digital.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Skill 1 -->
+                <div class="card-neo p-8 rounded-[2rem] relative overflow-hidden group">
+                    <div class="absolute -right-4 -top-4 text-8xl opacity-5 group-hover:scale-110 transition-transform">CODE</div>
+                    <div class="text-4xl mb-6">🌐</div>
+                    <h3 class="text-2xl font-bold mb-3">Front-End Dev</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-6">Mainin HTML & Tailwind CSS udah kayak main lego. Gue bikin website yang gak cuma jalan, tapi juga enak dipandang.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-orange-50 text-orange-600 text-[10px] font-bold px-2 py-1 rounded">HTML5</span>
+                        <span class="bg-blue-50 text-blue-600 text-[10px] font-bold px-2 py-1 rounded">CSS3</span>
+                        <span class="bg-cyan-50 text-cyan-600 text-[10px] font-bold px-2 py-1 rounded">Tailwind</span>
+                    </div>
+                </div>
+                <!-- Skill 2 -->
+                <div class="card-neo p-8 rounded-[2rem] relative overflow-hidden group">
+                    <div class="absolute -right-4 -top-4 text-8xl opacity-5 group-hover:scale-110 transition-transform">CISCO</div>
+                    <div class="text-4xl mb-6">📡</div>
+                    <h3 class="text-2xl font-bold mb-3">Network Eng</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-6">Warisan dari Cyber Media. Konfigurasi router dan switch itu seni buat mastiin data lu nyampe tujuan tanpa nyasar.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-indigo-50 text-indigo-600 text-[10px] font-bold px-2 py-1 rounded">Cisco</span>
+                        <span class="bg-blue-50 text-blue-600 text-[10px] font-bold px-2 py-1 rounded">Routing</span>
+                        <span class="bg-slate-50 text-slate-600 text-[10px] font-bold px-2 py-1 rounded">Switching</span>
+                    </div>
+                </div>
+                <!-- Skill 3 -->
+                <div class="card-neo p-8 rounded-[2rem] relative overflow-hidden group">
+                    <div class="absolute -right-4 -top-4 text-8xl opacity-5 group-hover:scale-110 transition-transform">MIKRO</div>
+                    <div class="text-4xl mb-6">🛰️</div>
+                    <h3 class="text-2xl font-bold mb-3">SysAdmin</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-6">Mikrotik Master! Setup hotspot, firewall, sampe limit bandwidth biar gak dipake download torrent sembarangan.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-pink-50 text-pink-600 text-[10px] font-bold px-2 py-1 rounded">Mikrotik</span>
+                        <span class="bg-purple-50 text-purple-600 text-[10px] font-bold px-2 py-1 rounded">Winbox</span>
+                        <span class="bg-red-50 text-red-600 text-[10px] font-bold px-2 py-1 rounded">Firewall</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="py-32 px-6 bg-slate-50 relative overflow-hidden">
+        <div class="max-w-5xl mx-auto z-10 relative">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-black mb-4 tracking-tighter">Pikiran Random 📓</h2>
+                    <p class="text-slate-400 font-medium">Gue juga suka nulis hal-hal gak jelas tapi penting.</p>
+                </div>
+                <button class="bg-white px-6 py-3 rounded-xl font-bold text-sm shadow-sm border border-slate-200 hover:border-pink-500 transition">Lihat Journal Lengkap →</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <article class="group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-[2.5rem] mb-6 aspect-video bg-slate-900 flex items-center justify-center border-4 border-white shadow-lg group-hover:shadow-pink-200 transition-all">
+                        <!-- Programmer Image Placeholder -->
+                        <div class="text-center">
+                            <div class="text-5xl mb-2">🧑‍💻</div>
+                            <p class="text-[10px] text-pink-400 font-mono tracking-widest uppercase opacity-60">dev_activity_log</p>
+                        </div>
+                    </div>
+                    <div class="px-2">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <span class="text-xs font-black uppercase text-pink-500">Tech Life</span>
+                            <span class="text-slate-300">•</span>
+                            <span class="text-xs text-slate-400">Feb 2024</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 group-hover:text-pink-500 transition">Kenapa SMK Cyber Media Bikin Gue Ketagihan IT?</h3>
+                        <p class="text-slate-500 leading-relaxed text-sm">Gue ceritain awal mula gue jatuh cinta sama dunia jaringan dan ngoding pas jaman sekolah dulu...</p>
+                    </div>
+                </article>
+
+                <article class="group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-[2.5rem] mb-6 aspect-video bg-slate-900 flex items-center justify-center border-4 border-white shadow-lg group-hover:shadow-yellow-200 transition-all">
+                        <!-- Programmer Image Placeholder -->
+                        <div class="text-center">
+                            <div class="text-5xl mb-2">🎨</div>
+                            <p class="text-[10px] text-yellow-400 font-mono tracking-widest uppercase opacity-60">ui_ux_study</p>
+                        </div>
+                    </div>
+                    <div class="px-2">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <span class="text-xs font-black uppercase text-yellow-600">Design</span>
+                            <span class="text-slate-300">•</span>
+                            <span class="text-xs text-slate-400">Jan 2024</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 group-hover:text-yellow-600 transition">Warna "Wonderland Whimsy" Itu Apa Sih?</h3>
+                        <p class="text-slate-500 leading-relaxed text-sm">Ngebahas soal psikologi warna yang gue pake di website ini dan kenapa gue milih ini dibanding dark mode...</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="project" class="py-32 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl md:text-5xl font-black mb-4 tracking-tighter italic uppercase underline decoration-pink-500 decoration-8 underline-offset-4">Gue Udah Pernah Bikin Ini 🚀</h2>
+                <p class="text-slate-400">Project-project kebanggaan gue pas lagi magang maupun tugas sekolah.</p>
+            </div>
+
+            <div class="space-y-12">
+                <!-- Project Card 1 -->
+                <div class="group grid grid-cols-1 lg:grid-cols-12 items-center gap-8 p-8 border-2 border-slate-100 rounded-[3rem] hover:bg-white hover:border-pink-100 hover:shadow-2xl hover:shadow-pink-100 transition-all">
+                    <div class="lg:col-span-5 rounded-[2rem] overflow-hidden aspect-square bg-slate-900 flex items-center justify-center group-hover:rotate-3 transition-transform border-4 border-white">
+                        <!-- Programmer with Network Image Icon -->
+                        <div class="text-center">
+                            <div class="text-8xl mb-4">⚙️</div>
+                            <div class="text-[10px] text-blue-400 font-mono">SYS_BUILD_SUCCESS</div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7">
+                        <div class="flex items-center space-x-2 mb-4">
+                            <span class="bg-blue-100 text-blue-600 text-[10px] font-black px-3 py-1 rounded-full uppercase">Networking</span>
+                        </div>
+                        <h3 class="text-3xl font-black mb-4">WIFI-OFFICE REDESIGN</h3>
+                        <p class="text-slate-500 mb-6 leading-relaxed">Gue ngerancang ulang infrastruktur Wi-Fi di sebuah kantor mockup biar dapet signal yang stabil di setiap sudut ruangan pake teknologi Mikrotik & Access Point Ubiquiti.</p>
+                        <div class="flex space-x-4 text-sm font-bold">
+                            <a href="#" class="text-slate-900 border-b-2 border-slate-900 pb-1 hover:text-pink-500 hover:border-pink-500 transition">View Details</a>
+                            <a href="#" class="text-slate-400 flex items-center">Case Study <span class="ml-1">↗</span></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 2 -->
+                <div class="group grid grid-cols-1 lg:grid-cols-12 items-center gap-8 p-8 border-2 border-slate-100 rounded-[3rem] hover:bg-white hover:border-yellow-100 hover:shadow-2xl hover:shadow-yellow-100 transition-all">
+                    <div class="lg:col-span-7 order-2 lg:order-1">
+                        <div class="flex items-center space-x-2 mb-4">
+                            <span class="bg-yellow-100 text-yellow-700 text-[10px] font-black px-3 py-1 rounded-full uppercase">Coding</span>
+                        </div>
+                        <h3 class="text-3xl font-black mb-4">WHIMSY CAFE WEB</h3>
+                        <p class="text-slate-500 mb-6 leading-relaxed">Bikin landing page cafe yang estetik banget pake Tailwind CSS. Gue fokus di animasi menu yang interaktif biar pengunjung cafe berasa masuk ke dunia lain.</p>
+                        <div class="flex space-x-4 text-sm font-bold">
+                            <a href="#" class="text-slate-900 border-b-2 border-slate-900 pb-1 hover:text-yellow-600 hover:border-yellow-600 transition">Live Demo</a>
+                            <a href="#" class="text-slate-400 flex items-center">GitHub <span class="ml-1">↗</span></a>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 order-1 lg:order-2 rounded-[2rem] overflow-hidden aspect-square bg-slate-900 flex items-center justify-center group-hover:-rotate-3 transition-transform border-4 border-white">
+                        <!-- Programmer Image Icon -->
+                        <div class="text-center">
+                            <div class="text-8xl mb-4">☕</div>
+                            <div class="text-[10px] text-yellow-400 font-mono">CODE_REFRESH_01</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white pt-24 pb-12 rounded-t-[4rem] px-6">
+        <div class="max-w-5xl mx-auto text-center">
+            <!-- Final Programmer Avatar in Footer -->
+            <div class="w-20 h-20 bg-pink-500 rounded-full mx-auto mb-8 flex items-center justify-center text-4xl border-4 border-white shadow-xl shadow-pink-500/20">
+                👨‍💻
+            </div>
+            <h2 class="text-5xl md:text-7xl font-black mb-12 tracking-tighter">Tertarik Buat <br/> <span class="text-pink-500">Collab?</span></h2>
+            
+            <div class="flex flex-wrap justify-center gap-6 mb-20">
+                <a href="https://instagram.com/hisyamanisss" target="_blank" class="group bg-white/5 border border-white/10 px-8 py-6 rounded-3xl hover:bg-pink-500 transition-all">
+                    <p class="text-xs text-slate-400 uppercase font-black mb-2 group-hover:text-white">Instagram</p>
+                    <p class="text-xl font-bold">@hisyamanisss</p>
+                </a>
+                <a href="mailto:hello@xsyam.com" class="group bg-white/5 border border-white/10 px-8 py-6 rounded-3xl hover:bg-yellow-500 transition-all">
+                    <p class="text-xs text-slate-400 uppercase font-black mb-2 group-hover:text-white">Email Gue</p>
+                    <p class="text-xl font-bold">hi@xsyam.com</p>
+                </a>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between items-center pt-12 border-t border-white/10 text-xs font-bold text-slate-500 uppercase tracking-widest gap-4">
+                <p>© 2024 XSyam Portfolio • All Rights Reserved</p>
+                <p>Made with 🍦 at Cyber Media Jakarta</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('mousemove', (e) => {
+            const cursor = document.querySelector('.custom-cursor');
+            if(cursor) {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            }
+        });
+    </script>
+    <div class="custom-cursor hidden md:block"></div>
+</body>
+</html>
+
+
